@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17324d">
+    <title>&Uacute;kolov&yacute; list - ved&uacute;ci zmeny</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="label">Mesa&#269;n&aacute; evidencia</p>
+        <h1>&Uacute;kolov&yacute; list - ved&uacute;ci zmeny</h1>
+        <p id="saveState" class="save-state">Ulo&#382;en&eacute; lok&aacute;lne</p>
+      </header>
+
+      <section class="card">
+        <h2>Obdobie</h2>
+        <div class="period">
+          <label>
+            Mesiac
+            <select id="monthSelect"></select>
+          </label>
+          <label>
+            Rok
+            <input id="yearInput" type="number" min="2020" max="2099" inputmode="numeric">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="label">Dne&scaron;n&yacute; z&aacute;pis</p>
+        <h2>Dnes</h2>
+        <p id="todayHint" class="hint"></p>
+        <div class="buttons">
+          <button id="arrivalNowBtn" class="primary" type="button">Pr&iacute;chod teraz</button>
+          <button id="departureNowBtn" type="button">Odchod teraz</button>
+          <button id="arrivalVoiceBtn" class="voice" type="button">Pr&iacute;chod hlasom</button>
+          <button id="departureVoiceBtn" class="voice" type="button">Odchod hlasom</button>
+        </div>
+        <p id="recognizedText" class="recognized">Posledn&yacute; rozpoznan&yacute; text: zatia&#318; &#382;iadny</p>
+        <p id="normalizedTime" class="recognized">Normalizovan&yacute; &#269;as: zatia&#318; &#382;iadny</p>
+        <p id="targetField" class="recognized">Zap&iacute;san&eacute; do: zatia&#318; ni&#269;</p>
+        <p id="voiceMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <p class="label">Ru&#269;n&eacute; opravy</p>
+            <h2>Dni v mesiaci</h2>
+          </div>
+          <button id="saveBtn" type="button">Ulo&#382;i&#357;</button>
+        </div>
+        <div id="daysList" class="days"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="pdfBtn" class="primary full" type="button">Stiahnu&#357; PDF</button>
+        <button id="printBtn" class="full" type="button">Pripravi&#357; A4 / tla&#269;</button>
+        <button id="downloadHtmlBtn" class="full" type="button">Stiahnu&#357; tla&#269;ivo ako HTML</button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
