@@ -16,6 +16,7 @@
         <p class="label">Mesa&#269;n&aacute; evidencia</p>
         <h1>&Uacute;kolov&yacute; list - ved&uacute;ci zmeny</h1>
         <p id="saveState" class="save-state">Ulo&#382;en&eacute; lok&aacute;lne</p>
+        <p id="appVersion" class="app-version">Verzia 1.0</p>
       </header>
 
       <section class="card">
@@ -30,6 +31,31 @@
             <input id="yearInput" type="number" min="2020" max="2099" inputmode="numeric">
           </label>
         </div>
+      </section>
+
+      <section class="card">
+        <h2>&Uacute;daje do tla&#269;iva</h2>
+        <div class="form-data">
+          <label>
+            Meno zamestnanca
+            <input id="employeeNameInput" type="text" autocomplete="name" placeholder="napr. J&aacute;n Nov&aacute;k">
+          </label>
+          <label>
+            N&aacute;kladov&eacute; stredisko
+            <input id="costCenterInput" type="text" inputmode="numeric" placeholder="zadajte stredisko">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="label">Ako pou&#382;&iacute;va&#357;</p>
+        <h2>Kr&aacute;tky n&aacute;vod</h2>
+        <ol class="simple-guide">
+          <li>Ka&#382;d&yacute; pracovn&yacute; de&#328; zap&iacute;&scaron; pr&iacute;chod a odchod.</li>
+          <li>Ak nie si v pr&aacute;ci, vyber d&ocirc;vod, napr&iacute;klad dovolenka, O&#268;R alebo priepustka.</li>
+          <li>Na konci mesiaca skontroluj upozornenia a mesa&#269;n&yacute; s&uacute;hrn.</li>
+          <li>Stiahni PDF, vytla&#269; ho a odovzdaj do office.</li>
+        </ol>
       </section>
 
       <section class="card">
@@ -54,9 +80,53 @@
             <p class="label">Ru&#269;n&eacute; opravy</p>
             <h2>Dni v mesiaci</h2>
           </div>
-          <button id="saveBtn" type="button">Ulo&#382;i&#357;</button>
+          <div class="save-tools">
+            <span id="totalHours" class="total-hours">S&uacute;&#269;et hod&iacute;n: 0:00</span>
+            <button id="saveBtn" type="button">Ulo&#382;i&#357;</button>
+          </div>
         </div>
         <div id="daysList" class="days"></div>
+      </section>
+
+      <section class="card">
+        <p class="label">Kontrola pred PDF</p>
+        <h2>Upozornenia</h2>
+        <p class="hint">Pred stiahnut&iacute;m PDF skontroluj, &#269;i nech&yacute;ba pr&iacute;chod, odchod alebo d&ocirc;le&#382;it&eacute; &uacute;daje.</p>
+        <div id="validationList" class="validation-list"></div>
+      </section>
+
+      <section class="card">
+        <p class="label">Mesa&#269;n&yacute; preh&#318;ad</p>
+        <h2>S&uacute;hrn mesiaca</h2>
+        <div id="monthlySummary" class="summary-grid"></div>
+      </section>
+
+      <section class="card">
+        <p class="label">Z&aacute;loha pri v&yacute;mene mobilu</p>
+        <h2>Export a import d&aacute;t</h2>
+        <p class="hint">Export ulo&#382;&iacute; v&scaron;etky z&aacute;pisy, meno a n&aacute;kladov&eacute; stredisko do s&uacute;boru. Import tento s&uacute;bor na&#269;&iacute;ta napr&iacute;klad v novom mobile.</p>
+        <div class="backup-actions">
+          <button id="exportDataBtn" type="button">Exportova&#357; d&aacute;ta</button>
+          <label class="import-button">
+            Importova&#357; d&aacute;ta
+            <input id="importDataInput" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p id="backupMessage" class="message" role="status" aria-live="polite"></p>
+        <details class="help-box">
+          <summary>Podrobn&yacute; n&aacute;vod na prenos do nov&eacute;ho mobilu</summary>
+          <ol>
+            <li>Na starom mobile otvor aplik&aacute;ciu.</li>
+            <li>Stla&#269; tla&#269;idlo <strong>Exportova&#357; d&aacute;ta</strong>.</li>
+            <li>Mobil stiahne z&aacute;lo&#382;n&yacute; s&uacute;bor s koncovkou <strong>.json</strong>.</li>
+            <li>Tento s&uacute;bor si po&scaron;li do nov&eacute;ho mobilu, napr&iacute;klad cez e-mail, WhatsApp, OneDrive alebo k&aacute;bel.</li>
+            <li>Na novom mobile otvor rovnak&uacute; aplik&aacute;ciu.</li>
+            <li>Stla&#269; <strong>Importova&#357; d&aacute;ta</strong>.</li>
+            <li>Vyber z&aacute;lo&#382;n&yacute; s&uacute;bor <strong>.json</strong>.</li>
+            <li>Skontroluj meno, n&aacute;kladov&eacute; stredisko a zap&iacute;san&eacute; dni.</li>
+          </ol>
+          <p class="hint">D&ocirc;le&#382;it&eacute;: bez exportu zo star&eacute;ho mobilu sa star&eacute; &uacute;daje do nov&eacute;ho mobilu automaticky neprenes&uacute;.</p>
+        </details>
       </section>
 
       <footer class="footer">
